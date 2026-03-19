@@ -1,0 +1,24 @@
+﻿<h2 class="mb-4 fw-bold" style="text-align: center;"> Grafica de Stock</h2>
+
+<canvas id="graficaInventario"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    var nombres = @Html.Raw(Json.Serialize(ViewBag.Nombres));
+    var cantidades = @Html.Raw(Json.Serialize(ViewBag.Cantidades));
+
+    var ctx = document.getElementById('graficaInventario').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: nombres,
+            datasets: [{
+                label: 'Stock de productos',
+                data: cantidades,
+                borderWidth: 1
+            }]
+        }
+    });
+</script>

@@ -1,0 +1,21 @@
+﻿@model InventarioApp.Models.Producto
+
+<h2>Vender producto</h2>
+
+<form method="post">
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label>Producto</label>
+        <input class="form-control" value="@Model.Nombre" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label>Cantidad a vender</label>
+        <input type="number" name="cantidad" class="form-control" min="1" max="@Model.Cantidad" required />
+    </div>
+
+    <button class="btn btn-success">Confirmar venta</button>
+
+</form>

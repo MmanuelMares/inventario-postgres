@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\DELL 2023\\Documents\\Cosas de Manuel\\Cursos 2026\\sistema de ventas\\InventarioAccesorios\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0B9459C0-4A4C-46E7-AF47-0E713461F19D}|InventarioAccesorios\\InventarioAccesorios.csproj|c:\\users\\dell 2023\\documents\\cosas de manuel\\cursos 2026\\sistema de ventas\\inventarioaccesorios\\inventarioaccesorios\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0B9459C0-4A4C-46E7-AF47-0E713461F19D}|InventarioAccesorios\\InventarioAccesorios.csproj|solutionrelative:inventarioaccesorios\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 1,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedHeight": 320,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL 2023\\Documents\\Cosas de Manuel\\Cursos 2026\\sistema de ventas\\InventarioAccesorios\\InventarioAccesorios\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "InventarioAccesorios\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "C:\\Users\\DELL 2023\\Documents\\Cosas de Manuel\\Cursos 2026\\sistema de ventas\\InventarioAccesorios\\InventarioAccesorios\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "InventarioAccesorios\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-19T04:09:38.836Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

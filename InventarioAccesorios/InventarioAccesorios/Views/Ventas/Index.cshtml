@@ -1,0 +1,25 @@
+﻿<h2 style="text-align: center; style=" text-align: center;"">Ventas realizadas</h2>
+
+<table class="table">
+    <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Precio</th>
+        <th>Ganancia</th>
+        <th>Fecha</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                <strong>@item.Producto?.Nombre</strong><br>
+                <small class="text-muted">@item.Producto?.Modelo</small>
+            </td>
+            <td>@item.Cantidad</td>
+            <td>@item.PrecioVenta</td>
+            <td>@item.Ganancia</td>
+            <td>@item.Fecha</td>
+        </tr>
+    }
+</table>

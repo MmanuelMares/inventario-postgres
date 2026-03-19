@@ -1,0 +1,217 @@
+﻿@model IEnumerable<InventarioApp.Models.Producto>
+
+<h2 class="mb-4 fw-bold" style="text-align: center;">Inventario de productos</h2>
+
+<!-- ESTADISTICAS -->
+<div class="row mb-5">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-primary text-white shadow text-center">
+            <div class="card-body">
+                <h6>Productos totales</h6>
+                <h3>@ViewBag.TotalProductos</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-danger text-white shadow text-center">
+            <div class="card-body">
+                <h6>Inventario bajo</h6>
+                <h3>@ViewBag.InventarioBajo</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-success text-white shadow text-center">
+            <div class="card-body">
+                <h6>Valor del inventario</h6>
+                <h3>$ @String.Format("{0:N2}", ViewBag.ValorInventario)</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-warning text-dark shadow text-center">
+            <div class="card-body">
+                <h6>Producto más vendido</h6>
+                <h5>@ViewBag.ProductoMasVendido</h5>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="row mt-3 mb-5">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-secondary text-white text-center shadow">
+            <div class="card-body">
+                <h6>Total compra inventario</h6>
+                <h4>$ @String.Format("{0:N2}",ViewBag.TotalCompraInventario)</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-dark text-white text-center shadow">
+            <div class="card-body">
+                <h6>Costo de ventas</h6>
+                <h4>$ @String.Format("{0:N2}", ViewBag.TotalCostoVentas)</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-primary text-white text-center shadow">
+            <div class="card-body">
+                <h6>Total vendido</h6>
+                <h4>$ @String.Format("{0:N2}",ViewBag.TotalVentas)</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card bg-success text-white text-center shadow">
+            <div class="card-body">
+                <h6>Ganancia total</h6>
+                <h4>$ @String.Format("{0:N2}",ViewBag.GananciaTotal)</h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div></div>
+
+<!-- BOTON -->
+<div class="mb-4 d-flex gap-2 flex-wrap">
+
+    <a class="btn btn-primary" href="/Productos/Crear">
+        + Agregar producto
+    </a>
+
+    <a asp-controller="Historial" asp-action="Index" class="btn btn-dark mb-3">
+        📋 Ver historial
+    </a>
+
+    <a asp-controller="Dashboard" asp-action="Index" class="btn btn-success mb-3">
+        📊 Ver dashboard
+    </a>
+
+</div>
+
+<!-- BUSCADOR -->
+<input class="form-control mb-4"
+       type="text"
+       id="buscarProducto"
+       placeholder="🔎 Buscar por nombre o modelo...">
+
+<!-- PRODUCTOS -->
+<div class="row mt-3">
+
+    @foreach (var p in Model)
+    {
+        <div class="col-md-6 col-lg-4 mb-4 producto">
+
+            <div class="card shadow h-100 border-0">
+
+                <!-- IMAGEN -->
+                @{
+                    var imagen = string.IsNullOrWhiteSpace(p.Imagen)
+                    ? "/imagenes/productos/default.png"
+                    : p.Imagen;
+                }
+
+                <img src="@imagen"
+                     class="card-img-top"
+                     style="height:220px; object-fit:cover;" />
+
+                <div class="card-body">
+
+                    <h5 class="card-title nombre fw-bold">@p.Nombre</h5>
+
+                    <hr>
+
+                    <p class="card-text fs-6">
+
+                        <strong>Modelo:</strong>
+                        <span class="modelo">@p.Modelo</span><br>
+
+                        <strong>Precio compra:</strong>
+                        <span class="text-muted">$ @p.PrecioCompra</span><br>
+
+                        <strong>Precio venta:</strong>
+                        <span class="text-success fw-bold">$ @p.PrecioVenta</span><br>
+
+                        <strong>Cantidad:</strong>
+
+                        @if (p.Cantidad <= 3)
+                        {
+                            <span class="badge bg-danger">@p.Cantidad</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">@p.Cantidad</span>
+                        }
+
+                    </p>
+
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+
+                    <a class="btn btn-success btn-sm"
+                       href="/Productos/Vender/@p.Id">
+                        Vender
+                    </a>
+
+                    <a class="btn btn-warning btn-sm"
+                       href="/Productos/Editar/@p.Id">
+                        Editar
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       href="/Productos/Eliminar/@p.Id"
+                       onclick="return confirm('¿Eliminar producto?')">
+                        Eliminar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<!-- SCRIPT BUSCADOR -->
+<script>
+    document.getElementById("buscarProducto").addEventListener("keyup", function () {
+
+        let texto = this.value.toLowerCase();
+        let productos = document.querySelectorAll(".producto");
+
+        productos.forEach(function (producto) {
+
+            let nombre = producto.querySelector(".nombre").textContent.toLowerCase();
+            let modelo = producto.querySelector(".modelo").textContent.toLowerCase();
+
+            if (nombre.includes(texto) || modelo.includes(texto)) {
+                producto.style.display = "";
+            } else {
+                producto.style.display = "none";
+            }
+
+        });
+
+    });
+</script>
+
+<!-- ESTILO -->
+<style>
+    .card:hover {
+        transform: scale(1.03);
+        transition: 0.3s;
+    }
+</style>

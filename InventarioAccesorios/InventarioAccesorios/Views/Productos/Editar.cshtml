@@ -1,0 +1,37 @@
+﻿@model InventarioApp.Models.Producto
+
+<h2>Editar producto</h2>
+
+<form asp-action="Editar">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Precio compra</label>
+        <input asp-for="PrecioCompra" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Precio venta</label>
+        <input asp-for="PrecioVenta" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Cantidad</label>
+        <input asp-for="Cantidad" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Guardar cambios
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>
